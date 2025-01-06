@@ -22,7 +22,7 @@
    <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
       <!-- @generated uppaal -->
       <factory
-            uri="http://www.uppaal.org/core/1.0.0"
+            uri="http://www.uppaal.org/1.0.0/core"
             class="org.uppaal.core.provider.CoreItemProviderAdapterFactory"
             supportedTypes=
               "org.eclipse.emf.edit.provider.IEditingDomainItemProvider
@@ -35,7 +35,7 @@
    <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
       <!-- @generated uppaal -->
       <factory
-            uri="http://www.uppaal.org/types/1.0.0"
+            uri="http://www.uppaal.org/1.0.0/types"
             class="org.uppaal.types.provider.TypesItemProviderAdapterFactory"
             supportedTypes=
               "org.eclipse.emf.edit.provider.IEditingDomainItemProvider
@@ -48,7 +48,7 @@
    <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
       <!-- @generated uppaal -->
       <factory
-            uri="http://www.uppaal.org/declarations/1.0.0"
+            uri="http://www.uppaal.org/1.0.0/declarations"
             class="org.uppaal.declarations.provider.DeclarationsItemProviderAdapterFactory"
             supportedTypes=
               "org.eclipse.emf.edit.provider.IEditingDomainItemProvider
@@ -61,7 +61,7 @@
    <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
       <!-- @generated uppaal -->
       <factory
-            uri="http://www.uppaal.org/declarations/global"
+            uri="http://www.uppaal.org/1.0.0/declarations/global"
             class="org.uppaal.declarations.global.provider.GlobalItemProviderAdapterFactory"
             supportedTypes=
               "org.eclipse.emf.edit.provider.IEditingDomainItemProvider
@@ -74,7 +74,7 @@
    <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
       <!-- @generated uppaal -->
       <factory
-            uri="http://www.uppaal.org/declarations/system"
+            uri="http://www.uppaal.org/1.0.0/declarations/system"
             class="org.uppaal.declarations.system.provider.SystemItemProviderAdapterFactory"
             supportedTypes=
               "org.eclipse.emf.edit.provider.IEditingDomainItemProvider
@@ -87,7 +87,7 @@
    <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
       <!-- @generated uppaal -->
       <factory
-            uri="http://www.uppaal.org/templates/1.0.0"
+            uri="http://www.uppaal.org/1.0.0/templates"
             class="org.uppaal.templates.provider.TemplatesItemProviderAdapterFactory"
             supportedTypes=
               "org.eclipse.emf.edit.provider.IEditingDomainItemProvider
@@ -100,7 +100,7 @@
    <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
       <!-- @generated uppaal -->
       <factory
-            uri="http://www.uppaal.org/statements/1.0.0"
+            uri="http://www.uppaal.org/1.0.0/statements"
             class="org.uppaal.statements.provider.StatementsItemProviderAdapterFactory"
             supportedTypes=
               "org.eclipse.emf.edit.provider.IEditingDomainItemProvider
@@ -113,7 +113,7 @@
    <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
       <!-- @generated uppaal -->
       <factory
-            uri="http://www.uppaal.org/expressions/1.0.0"
+            uri="http://www.uppaal.org/1.0.0/expressions"
             class="org.uppaal.expressions.provider.ExpressionsItemProviderAdapterFactory"
             supportedTypes=
               "org.eclipse.emf.edit.provider.IEditingDomainItemProvider
@@ -126,7 +126,7 @@
    <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
       <!-- @generated uppaal -->
       <factory
-            uri="http://www.uppaal.org/visuals/1.0.0"
+            uri="http://www.uppaal.org/1.0.0/visuals"
             class="org.uppaal.visuals.provider.VisualsItemProviderAdapterFactory"
             supportedTypes=
               "org.eclipse.emf.edit.provider.IEditingDomainItemProvider
@@ -139,7 +139,7 @@
    <extension point="org.eclipse.emf.edit.itemProviderAdapterFactories">
       <!-- @generated uppaal -->
       <factory
-            uri="http://www.uppaal.org/queries/1.0.0"
+            uri="http://www.uppaal.org/1.0.0/queries"
             class="org.uppaal.queries.provider.QueriesItemProviderAdapterFactory"
             supportedTypes=
               "org.eclipse.emf.edit.provider.IEditingDomainItemProvider

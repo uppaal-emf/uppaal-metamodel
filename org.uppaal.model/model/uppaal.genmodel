@@ -15,7 +15,9 @@
     </genClasses>
     <nestedGenPackages prefix="Core" basePackage="org.uppaal" disposableProviderFactory="true"
         ecorePackage="uppaal.ecore#//core">
-      <genClasses image="false" ecoreClass="uppaal.ecore#//core/CallableElement"/>
+      <genClasses image="false" ecoreClass="uppaal.ecore#//core/CallableElement">
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference uppaal.ecore#//core/CallableElement/parameter"/>
+      </genClasses>
       <genClasses image="false" ecoreClass="uppaal.ecore#//core/NamedElement">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute uppaal.ecore#//core/NamedElement/name"/>
       </genClasses>
@@ -91,7 +93,6 @@
       <genClasses image="false" ecoreClass="uppaal.ecore#//declarations/Declaration"/>
       <genClasses ecoreClass="uppaal.ecore#//declarations/Function">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference uppaal.ecore#//declarations/Function/block"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference uppaal.ecore#//declarations/Function/parameter"/>
       </genClasses>
       <genClasses ecoreClass="uppaal.ecore#//declarations/TypeDeclaration">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference uppaal.ecore#//declarations/TypeDeclaration/type"/>
@@ -161,9 +162,7 @@
         <genEnumLiterals ecoreEnumLiteral="uppaal.ecore#//templates/SynchronizationKind/RECEIVE"/>
         <genEnumLiterals ecoreEnumLiteral="uppaal.ecore#//templates/SynchronizationKind/SEND"/>
       </genEnums>
-      <genClasses image="false" ecoreClass="uppaal.ecore#//templates/AbstractTemplate">
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference uppaal.ecore#//templates/AbstractTemplate/parameter"/>
-      </genClasses>
+      <genClasses image="false" ecoreClass="uppaal.ecore#//templates/AbstractTemplate"/>
       <genClasses ecoreClass="uppaal.ecore#//templates/Template">
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference uppaal.ecore#//templates/Template/declarations"/>
         <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference uppaal.ecore#//templates/Template/location"/>
@@ -330,10 +329,10 @@
       <genClasses ecoreClass="uppaal.ecore#//expressions/LogicalExpression">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute uppaal.ecore#//expressions/LogicalExpression/operator"/>
       </genClasses>
-      <genClasses ecoreClass="uppaal.ecore#//expressions/FunctionCallExpression">
+      <genClasses ecoreClass="uppaal.ecore#//expressions/CallExpression">
         <genFeatures notify="false" createChild="false" propertySortChoices="true"
-            ecoreFeature="ecore:EReference uppaal.ecore#//expressions/FunctionCallExpression/function"/>
-        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference uppaal.ecore#//expressions/FunctionCallExpression/argument"/>
+            ecoreFeature="ecore:EReference uppaal.ecore#//expressions/CallExpression/callee"/>
+        <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference uppaal.ecore#//expressions/CallExpression/argument"/>
       </genClasses>
       <genClasses ecoreClass="uppaal.ecore#//expressions/CompareExpression">
         <genFeatures createChild="false" ecoreFeature="ecore:EAttribute uppaal.ecore#//expressions/CompareExpression/operator"/>
