@@ -71,17 +71,19 @@ The following plugin configurations take care of this:
 ```
 
 ## Update Site
-Every release is published as a p2 repository (Eclipse update site) on GitHub Pages:
-* `https://uppaal-emf.github.io/uppaal-metamodel/latest/` always contains the most recent release,
-* `https://uppaal-emf.github.io/uppaal-metamodel/releases/<tag>/` contains a specific release (e.g. `v1.0.2`).
+The p2 repository (Eclipse update site) built from the latest commit on `main` is published on GitHub Pages:
+`https://uppaal-emf.github.io/uppaal-metamodel/`
 
 Use it in Eclipse via *Help > Install New Software...*, or as a location in a target definition:
 ```
 <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-	<repository location="https://uppaal-emf.github.io/uppaal-metamodel/releases/v1.0.2/"/>
+	<repository location="https://uppaal-emf.github.io/uppaal-metamodel/"/>
 	<unit id="org.uppaal.model" version="0.0.0"/>
 </location>
 ```
+The p2 repository of each release is attached to the corresponding GitHub release as a zip file.
+It can be used as a local update site (*Add... > Archive...*).
+
 The repository is built by the `org.uppaal.model.repository` module (see `category.xml`),
 which contains the `org.uppaal.model.feature` feature and the corresponding source bundles.
 
@@ -89,7 +91,8 @@ which contains the `org.uppaal.model.feature` feature and the corresponding sour
 There are two CI workflow files under `.github/workflows/`:
 * `build.yml` runs the maven `package` goal whenever a commit is pushed to main or a pull request to main.
 The build is run under Windows, Ubuntu and MacOS, after which all artifacts from the Ubuntu Build are uploaded.
-* `release.yml` runs whenever a release is published on github. It then performs a release build under Ubuntu, deploys all artifacts to github packages and publishes the p2 repository to the `gh-pages` branch (see [Update Site](#update-site)).
+For pushes to main, the p2 repository is then deployed to GitHub Pages (see [Update Site](#update-site)).
+* `release.yml` runs whenever a release is published on github. It then performs a release build under Ubuntu, deploys all artifacts to github packages and attaches the p2 repository to the release (see [Update Site](#update-site)).
 
 ### CI Friendly Versions
 This project uses mavens CI friendly versioning scheme. This means that the version qualifier defaults to `-SNAPSHOT`, but can be overridden by `-Dqualifier=.<qualifier> -DforceContextQualifier=<qualifier>` maven args to build a release.

@@ -13,7 +13,7 @@
 	<packaging>eclipse-repository</packaging>
 
 	<name>uppaal-repository</name>
-	<description>p2 update site with the meta-model feature, published on GitHub Pages by the release CI</description>
+	<description>p2 update site with the meta-model feature, published on GitHub Pages by the build CI</description>
 
 	<build>
 		<plugins>
