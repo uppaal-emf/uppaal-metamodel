@@ -28,9 +28,40 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-clean-plugin</artifactId>
 				<configuration>
+					<!-- The generator below also writes into the edit and editor bundles. Their generated
+					     files are cleaned here, before generation, not in their own modules: those are
+					     built after this one and would otherwise delete the freshly generated code. -->
 					<filesets>
 						<fileset>
 							<directory>src-gen</directory>
+							<followSymlinks>false</followSymlinks>
+							<includes>
+								<include>**/*</include>
+							</includes>
+						</fileset>
+						<fileset>
+							<directory>${project.basedir}/../org.uppaal.model.edit/src-gen</directory>
+							<followSymlinks>false</followSymlinks>
+							<includes>
+								<include>**/*</include>
+							</includes>
+						</fileset>
+						<fileset>
+							<directory>${project.basedir}/../org.uppaal.model.edit/icons</directory>
+							<followSymlinks>false</followSymlinks>
+							<includes>
+								<include>**/*</include>
+							</includes>
+						</fileset>
+						<fileset>
+							<directory>${project.basedir}/../org.uppaal.model.editor/src-gen</directory>
+							<followSymlinks>false</followSymlinks>
+							<includes>
+								<include>**/*</include>
+							</includes>
+						</fileset>
+						<fileset>
+							<directory>${project.basedir}/../org.uppaal.model.editor/icons</directory>
 							<followSymlinks>false</followSymlinks>
 							<includes>
 								<include>**/*</include>
