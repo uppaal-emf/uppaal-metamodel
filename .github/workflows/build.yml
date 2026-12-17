@@ -39,3 +39,28 @@ jobs:
       with:
          name: packaged-bundles
          path: ./org.uppaal.model.package/target/*.zip
+    - name: Upload p2 repository for GitHub Pages
+      uses: actions/upload-pages-artifact@v5
+      if: runner.os == 'Linux' && github.event_name == 'push'
+      with:
+        path: ./org.uppaal.model.repository/target/repository
+
+  # Publishes the p2 repository (update site) of every push to main,
+  # see https://uppaal-emf.github.io/uppaal-metamodel/
+  deploy-pages:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v5
