@@ -17,16 +17,8 @@
 	<description>Plugin containing the ecore meta model of Uppaal's timed automata.</description>
 
 	<properties>
-		<!-- modeling workflow engine version -->
-		<mwe-version>1.7.0</mwe-version>
-		<mwe2-version>2.13.0</mwe2-version>
-
-		<!-- emf codegen versions -->
-		<codegen-version>2.22.0</codegen-version>
-		<codegen-ecore-version>2.31.0</codegen-ecore-version>
-
-		<!-- eclipse xtext dependency versions -->
-		<xtext-version>2.29.0.M1</xtext-version>
+		<!-- Xtext release whose generator dependencies (MWE2, EMF codegen, ...) run the code generation -->
+		<xtext-version>2.45.0</xtext-version>
 	</properties>
 
 	<build>
@@ -75,44 +67,10 @@
 					<stopUnresponsiveDaemonThreads>true</stopUnresponsiveDaemonThreads>
 				</configuration>
 				<dependencies>
-					<!-- modeling workflow engine dependencies -->
-					<dependency>
-						<groupId>org.eclipse.emf</groupId>
-						<artifactId>org.eclipse.emf.mwe.utils</artifactId>
-						<version>${mwe-version}</version>
-					</dependency>
-					<dependency>
-						<groupId>org.eclipse.emf</groupId>
-						<artifactId>org.eclipse.emf.mwe2.launch</artifactId>
-						<version>${mwe2-version}</version>
-					</dependency>
-					<dependency>
-						<groupId>org.eclipse.emf</groupId>
-						<artifactId>org.eclipse.emf.mwe2.lib</artifactId>
-						<version>${mwe2-version}</version>
-					</dependency>
-
-					<!-- eclipse emf codegen dependencies -->
-					<dependency>
-						<groupId>org.eclipse.emf</groupId>
-						<artifactId>org.eclipse.emf.codegen</artifactId>
-						<version>${codegen-version}</version>
-					</dependency>
-					<dependency>
-						<groupId>org.eclipse.emf</groupId>
-						<artifactId>org.eclipse.emf.codegen.ecore</artifactId>
-						<version>${codegen-ecore-version}</version>
-					</dependency>
-
-					<!-- eclipse xtext dependencies -->
+					<!-- MWE2, EMF codegen and Xtext type access in versions that run on current JDKs -->
 					<dependency>
 						<groupId>org.eclipse.xtext</groupId>
-						<artifactId>org.eclipse.xtext</artifactId>
-						<version>${xtext-version}</version>
-					</dependency>
-					<dependency>
-						<groupId>org.eclipse.xtext</groupId>
-						<artifactId>org.eclipse.xtext.common.types</artifactId>
+						<artifactId>org.eclipse.xtext.xtext.generator.dependencies</artifactId>
 						<version>${xtext-version}</version>
 					</dependency>
 				</dependencies>

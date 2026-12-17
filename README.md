@@ -4,37 +4,8 @@ Intended to be used as a library for other model based tooling.
 Depends on the Eclipse Modeling Framework and -Libraries. Built using Eclipse Tycho.
 
 ## HowTo Build
-This project requires the JavaSE 17 development kit for compilation *and* JavaSE 11 to perform dependency resolution via tycho (since it is the Runtime Version of the PlugIns).
-
-Make sure you have both of them installed and correctly set up your `toolchains.xml` file
-to point to their install directory:
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<toolchains xmlns="http://maven.apache.org/TOOLCHAINS/1.1.0"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/TOOLCHAINS/1.1.0 http://maven.apache.org/xsd/toolchains-1.1.0.xsd">
-	<toolchain>
-		<type>jdk</type>
-		<provides>
-			<id>JavaSE-11</id>
-			<version>11</version>
-		</provides>
-		<configuration>
-			<jdkHome>/path/to/jdk11</jdkHome>
-		</configuration>
-	</toolchain>
-	<toolchain>
-		<type>jdk</type>
-		<provides>
-			<id>JavaSE-17</id>
-			<version>17</version>
-		</provides>
-		<configuration>
-			<jdkHome>/path/to/jdk17</jdkHome>
-		</configuration>
-	</toolchain>
-</toolchains>
-```
+Building with Maven requires a Java Development Kit 21 or newer. No `toolchains.xml` is needed:
+the bundles are still compiled for Java 11 (`--release 11`) and therefore run on Java 11 and newer.
 
 You can build from the root directory by executing `./mvnw compile` on Linux and
 MacOS and by `mvnw.cmd compile` on Windows respectively.

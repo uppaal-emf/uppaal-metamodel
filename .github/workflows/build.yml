@@ -23,27 +23,18 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-    - uses: actions/checkout@v3
-    - name: Set up Java toolchain
-      uses: actions/setup-java@v3
+    - uses: actions/checkout@v4
+    - name: Set up Java
+      uses: actions/setup-java@v4
       with:
         distribution: 'temurin'
-        java-version: |
-           11
-           18
-        mvn-toolchain-id: |
-           JavaSE-11
-           JavaSE-18
+        java-version: '21'
         cache: maven
     - name: Build with Maven wrapper
-      uses: KnicKnic/os-specific-run@v1.0.4
-      with:
-        linux: ./mvnw -B package --file pom.xml
-        macos: ./mvnw -B package --file pom.xml
-        windows: mvnw.cmd -B package -f pom.xml
-        windowsShell: cmd
+      run: ./mvnw -B package
+      shell: bash
     - name: Package artifacts
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       if: runner.os == 'Linux'
       with:
          name: packaged-bundles
