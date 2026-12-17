@@ -39,9 +39,14 @@
                                     <additionalArgument>-quiet</additionalArgument>
                                     <additionalArgument>-Xdoclint:none</additionalArgument>
                                     <additionalArgument>-windowtitle "${project.build.finalName}"</additionalArgument>
+                                    <!-- EMF code generator tags in the generated sources -->
+                                    <additionalArgument>-tag generated:X</additionalArgument>
+                                    <additionalArgument>-tag model:X</additionalArgument>
+                                    <additionalArgument>-tag ordered:X</additionalArgument>
                                 </additionalArguments>
                             </javadocOptions>
 
+                            <!-- Links in toc.xml are made relative to basedir; read-only in Tycho 5 (warning), but still honoured -->
                             <basedir>${project.build.directory}/javadoc</basedir>
                             <tocFile>${project.build.directory}/javadoc/toc.xml</tocFile>
                             <outputDirectory>${project.build.directory}/javadoc</outputDirectory>

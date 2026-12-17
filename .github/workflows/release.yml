@@ -10,25 +10,20 @@ jobs:
 
      steps:
      - name: Checkout
-       uses: actions/checkout@v3
+       uses: actions/checkout@v4
      - run: echo "TIMESTAMP=$(git show -s --format=%cd --date=format:%Y%m%d%H%M ${GITHUB_SHA})" >> $GITHUB_ENV
-     - name: Set up Java toolchain
-       uses: actions/setup-java@v3
+     - name: Set up Java
+       uses: actions/setup-java@v4
        with:
          distribution: 'temurin'
-         java-version: |
-            11
-            18
-         mvn-toolchain-id: |
-            JavaSE-11
-            JavaSE-18
+         java-version: '21'
          cache: maven
      - name: Release with Maven Wrapper
        run: ./mvnw -B -P ci-release -DforceContextQualifier=${TIMESTAMP} -Dqualifier=.${TIMESTAMP} deploy
        env:
          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}    
      - name: Upload Artifacts
-       uses: actions/upload-artifact@v3
+       uses: actions/upload-artifact@v4
        with:
          name: packaged-bundles
          path: ./org.uppaal.model.package/target/*.zip
