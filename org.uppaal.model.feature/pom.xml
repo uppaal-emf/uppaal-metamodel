@@ -1,0 +1,17 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>org.uppaal.model</groupId>
+		<artifactId>org.uppaal.model.parent</artifactId>
+		<version>${releaseVersion}${qualifier}</version>
+	</parent>
+
+	<groupId>org.uppaal.model</groupId>
+	<artifactId>org.uppaal.model.feature</artifactId>
+	<version>${releaseVersion}${qualifier}</version>
+	<packaging>eclipse-feature</packaging>
+
+	<name>uppaal-feature</name>
+	<description>Eclipse feature grouping the meta-model, edit and editor bundles</description>
+</project>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="org.uppaal.model.feature"
+      label="UPPAAL Meta-Model"
+      version="1.0.0.qualifier"
+      provider-name="Institute of Information Security and Dependability (KASTEL)">
+
+   <description url="https://github.com/uppaal-emf/uppaal-metamodel">
+      An EMF meta-model for networks of timed automata as defined by the UPPAAL model checker,
+      including the generated EMF edit and editor bundles.
+   </description>
+
+   <license url="https://www.eclipse.org/org/documents/epl-1.0/EPL-1.0.txt">
+      Eclipse Public License 1.0
+   </license>
+
+   <plugin
+         id="org.uppaal.model"
+         version="0.0.0"/>
+
+   <plugin
+         id="org.uppaal.model.edit"
+         version="0.0.0"/>
+
+   <plugin
+         id="org.uppaal.model.editor"
+         version="0.0.0"/>
+
+</feature>

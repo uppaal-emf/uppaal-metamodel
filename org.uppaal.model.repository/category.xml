@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature id="org.uppaal.model.feature" version="0.0.0">
+      <category name="org.uppaal"/>
+   </feature>
+   <category-def name="org.uppaal" label="UPPAAL EMF">
+      <description>
+         EMF-based tooling for the UPPAAL model checker
+      </description>
+   </category-def>
+</site>

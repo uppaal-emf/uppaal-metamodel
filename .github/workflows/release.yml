@@ -7,6 +7,9 @@ on:
 jobs:
   release:
      runs-on: ubuntu-latest
+     permissions:
+       contents: write   # push the p2 repository to the gh-pages branch
+       packages: write   # deploy to GitHub Packages
 
      steps:
      - name: Checkout
@@ -27,3 +30,23 @@ jobs:
        with:
          name: packaged-bundles
          path: ./org.uppaal.model.package/target/*.zip
+     - name: Publish p2 repository to GitHub Pages
+       env:
+         TAG: ${{ github.event.release.tag_name }}
+       run: |
+         git config user.name "github-actions[bot]"
+         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+         if git fetch --depth 1 origin gh-pages; then
+           git worktree add -B gh-pages site FETCH_HEAD
+         else
+           git worktree add --orphan -b gh-pages site
+         fi
+         rm -rf "site/releases/${TAG}" site/latest
+         mkdir -p site/releases
+         cp -r org.uppaal.model.repository/target/repository "site/releases/${TAG}"
+         cp -r org.uppaal.model.repository/target/repository site/latest
+         touch site/.nojekyll
+         cd site
+         git add -A
+         git commit -m "p2 repository ${TAG}"
+         git push origin gh-pages
