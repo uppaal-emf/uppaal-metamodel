@@ -46,6 +46,8 @@
 		<module>org.uppaal.model.edit</module>
 		<module>org.uppaal.model.editor</module>
 		<module>org.uppaal.model.platform</module>
+		<module>org.uppaal.model.feature</module>
+		<module>org.uppaal.model.repository</module>
 		<module>org.uppaal.model.package</module>
 	</modules>
 
